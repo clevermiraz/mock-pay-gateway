@@ -10,7 +10,7 @@ export async function POST(req) {
   if (!store) return page("Session expired", "<h1>Session invalid or expired</h1><p>Create a new payment session.</p>", 400);
 
   const outcome = ["success", "failed", "cancel"].includes(f.outcome) ? f.outcome : "failed";
-  const fields = buildResult(session, outcome, outcome === "cancel" ? null : METHODS[f.method], store.store_passwd);
+  const fields = buildResult(session, outcome, METHODS[f.method] ? f.method : "visa", store.store_passwd);
 
   if (session.ipn_url) {
     // shortcut: the server calls a URL the store sent (http/https only, 5 s limit); fine for a demo, restrict hosts for more.

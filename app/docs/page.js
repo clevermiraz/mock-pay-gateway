@@ -73,7 +73,7 @@ const RESULT = [
   ["bank_tran_id", "Always", "A random 16-character ID. Empty when cancelled."],
   ["error", "Always", "Empty on success. A short reason when declined or cancelled."],
   ["value_a … value_d", "Always", "Your values from the session request, or empty."],
-  ["val_id", "VALID only", "A signed token for the validation API. It does not expire."],
+  ["val_id", "VALID only", "A signed token for the validation API, about 65 characters (SSLCommerz: about 30). It does not expire. It holds value_a to value_d only when it stays below 100 characters. If not, the validation API returns them empty."],
   ["store_amount", "VALID only", "The amount minus a 2.5 % demo fee, with 2 decimals."],
   ["risk_level", "VALID only", "Always \"0\"."],
   ["risk_title", "VALID only", "Always \"Safe\"."],
@@ -96,7 +96,7 @@ const VALIDATE_RESPONSE = [
 ];
 
 const DIFFERENCES = [
-  ["Session key and val_id", "32 characters", "Signed tokens of about 200 characters. The payment URL is about 250 characters. Longer return URLs make them longer, so do not store them in a column shorter than 500."],
+  ["Session key and val_id", "32 characters", "The session key is a signed token of about 200 characters, and the payment URL is about 250. The val_id is about 65 characters and always below 100 when the tran_id has 30 characters or fewer."],
   ["Customer and product fields", "Required", "Accepted and ignored."],
   ["Paying a session twice", "Refused", "Allowed, because there is no database."],
   ["Validation status", "VALID, then VALIDATED", "Always VALID."],
