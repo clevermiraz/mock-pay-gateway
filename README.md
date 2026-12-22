@@ -45,6 +45,6 @@ Any `MM/YY` and any CVC. The checkout refuses every other card number, and the c
 
 ## Limits
 
-- There is no database. The session key and `val_id` are signed tokens, so they are long, a session can be paid more than once, and validation always answers `VALID` (never `VALIDATED`).
+- There is no database. The session key and `val_id` are signed tokens, so they are about 200 characters (SSLCommerz: 32), a session can be paid more than once, and validation always answers `VALID` (never `VALIDATED`).
 - A session expires after 1 hour.
 - Not built: refunds, the transaction query by `tran_id`, EMI, the embedded popup script.

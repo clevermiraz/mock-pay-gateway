@@ -39,7 +39,7 @@ const SESSION_REQUEST = [
 const SESSION_RESPONSE = [
   ["status", "SUCCESS or FAILED. The HTTP status is always 200."],
   ["failedreason", "Empty on success. On failure, the reason (see the list below)."],
-  ["sessionkey", "A signed token of about 480 characters (SSLCommerz: 32). Valid for 1 hour."],
+  ["sessionkey", "A signed token of about 200 characters (SSLCommerz: 32). It grows with the length of your return URLs. Valid for 1 hour."],
   ["GatewayPageURL", "The checkout page. Send the customer's browser to this address."],
   ["redirectGatewayURL", "The same address as GatewayPageURL."],
   ["store_name", "The store name from stores.json."],
@@ -96,7 +96,7 @@ const VALIDATE_RESPONSE = [
 ];
 
 const DIFFERENCES = [
-  ["Session key and val_id", "32 characters", "Signed tokens of about 480 characters or more. Use a text column, not a short one."],
+  ["Session key and val_id", "32 characters", "Signed tokens of about 200 characters. The payment URL is about 250 characters. Longer return URLs make them longer, so do not store them in a column shorter than 500."],
   ["Customer and product fields", "Required", "Accepted and ignored."],
   ["Paying a session twice", "Refused", "Allowed, because there is no database."],
   ["Validation status", "VALID, then VALIDATED", "Always VALID."],
@@ -157,7 +157,7 @@ export default function Docs() {
 {
   "status": "SUCCESS",
   "failedreason": "",
-  "sessionkey": "eyJ0IjoicyIs…",
+  "sessionkey": "q1Yqcc8sSc1T…",
   "redirectGatewayURL": "$BASE/checkout/eyJ0IjoicyIs…",
   "GatewayPageURL": "$BASE/checkout/eyJ0IjoicyIs…",
   "storeBanner": "",
