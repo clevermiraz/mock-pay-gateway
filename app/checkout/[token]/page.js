@@ -11,20 +11,21 @@ export default async function CheckoutPage({ params }) {
       <div className="card">
         <p className="demo-note">Demo gateway. No real payment. Use the test cards only.</p>
         {store ? (
-          <>
-            <div className="head">
-              <span className="brand">MockPay</span>
-              <h1>{store.store_name}</h1>
-              <p>Order {session.tran_id}{session.product_name ? ` · ${session.product_name}` : ""}</p>
-            </div>
-            <Checkout token={decodeURIComponent(token)} amount={session.total_amount} currency={session.currency} />
-          </>
+          <Checkout
+            token={decodeURIComponent(token)}
+            store={store.store_name}
+            tran={session.tran_id}
+            product={session.product_name || ""}
+            amount={session.total_amount}
+            currency={session.currency}
+          />
         ) : (
-          <div className="head">
+          <div className="invalid">
             <h1>Session invalid or expired</h1>
             <p>Create a new payment session.</p>
           </div>
         )}
+        <p className="foot">Powered by <b>MockPay</b> · demo gateway, not a real payment service</p>
       </div>
     </main>
   );

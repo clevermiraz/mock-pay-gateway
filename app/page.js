@@ -48,7 +48,7 @@ export default function Home() {
           ))}
         </tbody>
       </table>
-      <p>Mobile banking and net banking have a "Pay" and a "Simulate a declined payment" button.</p>
+      <p>How to test each result: "Pay" gives a successful payment, "Simulate a declined payment" gives a failed payment, and "Cancel and return to the merchant" (or the back arrow) gives a cancelled payment. The three buttons are on every tab.</p>
 
       <h2>Example</h2>
       <pre>{`curl -X POST $BASE/gwprocess/v4/api.php \\

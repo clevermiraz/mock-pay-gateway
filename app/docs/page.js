@@ -180,7 +180,7 @@ export default function Docs() {
         head={["Method", "Tab", "card_type", "card_brand"]}
         rows={Object.values(METHODS).filter((m) => m.tab !== "cards").map((m) => [m.label, m.tab === "mobile" ? "Mobile banking" : "Net banking", m.card_type, m.card_brand])}
       />
-      <p>"Pay" gives <code>VALID</code>, "Simulate a declined payment" gives <code>FAILED</code>. "Cancel and return to the merchant" gives <code>CANCELLED</code> on every tab.</p>
+      <p>"Pay" gives <code>VALID</code>, "Simulate a declined payment" gives <code>FAILED</code> on every tab, without a card. "Cancel and return to the merchant" gives <code>CANCELLED</code> on every tab.</p>
 
       <h2 id="result">4. Result fields (return and IPN)</h2>
       <p>

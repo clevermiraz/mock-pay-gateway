@@ -36,7 +36,7 @@ Open the home page and click "Open checkout" to try the full flow without anothe
 | 5111 1111 1111 1111 | Success (Mastercard) |
 | 4000 0000 0000 0002 | Declined |
 
-Any `MM/YY` and any CVC. The checkout refuses every other card number, and the card fields are never sent to the server. Mobile banking and net banking have a "Pay" and a "Simulate a declined payment" button.
+Any `MM/YY` and any CVC. The checkout refuses every other card number, and the card fields are never sent to the server. Every tab has "Pay" (success), "Simulate a declined payment" (failed) and "Cancel and return to the merchant" (cancelled).
 
 ## Deploy on Vercel
 
