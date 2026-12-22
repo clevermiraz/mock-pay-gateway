@@ -1,0 +1,12 @@
+[
+  {
+    "store_id": "demostore001",
+    "store_passwd": "demostore001@ssl",
+    "store_name": "Demo Store"
+  },
+  {
+    "store_id": "qtecs5fb4cd3c92929",
+    "store_passwd": "qtecs5fb4cd3c92929@ssl",
+    "store_name": "testqtecsh57b"
+  }
+]
